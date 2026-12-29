@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kéo Thả Triết Học Mác – Lênin (Full Chương 1 - 3)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-light: #334155;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1e293b 0%, #0f172a 70%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px 40px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 900px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    header {
+      text-align: center;
+      padding: 10px 0 4px;
+    }
+
+    header h1 {
+      font-size: 1.7rem;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      background: var(--card-light);
+      color: var(--text);
+      border: none;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .filter-btn:hover { background: #475569; }
+    .filter-btn.active { background: var(--accent); color: #0f172a; }
+
+    .stats {
+      display: flex;
+      gap: 12px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .stat-badge {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+
+    .stat-badge span { color: var(--accent); }
+
+    .game-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .chapter-tag {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), #818cf8);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    .prompt {
+      font-size: 1.05rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .zone-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--muted);
+      margin-bottom: -8px;
+      font-weight: 600;
+    }
+
+    .slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      background: rgba(15, 23, 42, 0.6);
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .slot {
+      min-width: 125px;
+      min-height: 46px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      border: 2px dashed rgba(148, 163, 184, 0.45);
+      background: rgba(15, 23, 42, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      transition: 0.15s;
+    }
+
+    .slot-num {
+      position: absolute;
+      top: -8px;
+      left: 8px;
+      background: var(--card);
+      color: var(--muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0 5px;
+      border-radius: 4px;
+    }
+
+    .slot.drag-over {
+      border-color: var(--accent);
+      background: rgba(56, 189, 248, 0.15);
+      transform: scale(1.03);
+    }
+
+    .slot.filled {
+      border-style: solid;
+      border-color: rgba(56, 189, 248, 0.65);
+      background: rgba(2, 132, 199, 0.2);
+      padding: 4px;
+    }
+
+    .slot.correct {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.18);
+    }
+
+    .slot.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.18);
+    }
+
+    .slot-placeholder {
+      font-size: 0.8rem;
+      color: rgba(148, 163, 184, 0.5);
+      pointer-events: none;
+    }
+
+    .bank-zone {
+      min-height: 82px;
+      background: rgba(15, 23, 42, 0.4);
+      border: 2px dashed rgba(148, 163, 184, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+      align-content: flex-start;
+      transition: 0.15s;
+    }
+
+    .bank-zone.drag-over {
+      border-color: var(--warning);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .chip {
+      background: var(--card-light);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 9px;
+      font-size: 0.93rem;
+      cursor: grab;
+      user-select: none;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      transition: transform 0.12s, background 0.15s, opacity 0.15s;
+    }
+
+    .chip:hover {
+      background: #475569;
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .chip:active { cursor: grabbing; }
+    .chip.dragging { opacity: 0.4; transform: scale(0.96); }
+
+    .slot .chip {
+      background: #0284c7;
+      border-color: #38bdf8;
+      width: 100%;
+      text-align: center;
+    }
+
+    .slot.correct .chip { background: #16a34a; border-color: #4ade80; }
+    .slot.wrong .chip { background: #dc2626; border-color: #f87171; }
+
+    .feedback {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .feedback.show { display: block; }
+    .feedback.success { background: rgba(34, 197, 94, 0.15); border: 1px solid var(--success); color: #86efac; }
+    .feedback.error { background: rgba(239, 68, 68, 0.15); border: 1px solid var(--danger); color: #fca5a5; }
+    .feedback.hint { background: rgba(245, 158, 11, 0.15); border: 1px solid var(--warning); color: #fde68a; }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button.action-btn {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--card-light); color: var(--text); }
+    .btn-secondary:hover { background: #475569; }
+    .btn-warning { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4); }
+    .btn-warning:hover { background: rgba(245, 158, 11, 0.3); }
+    .btn-success { background: var(--success); color: #052e16; }
+    .btn-success:hover { filter: brightness(1.1); }
+
+    .complete-box {
+      text-align: center;
+      padding: 26px 14px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .complete-box.show { display: flex; }
+    .complete-box h2 { font-size: 1.6rem; color: var(--success); }
+    .complete-box p { color: var(--muted); }
+
+    @media (max-width: 600px) {
+      .slot { min-width: 45%; flex: 1; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .btn-group { width: 100%; }
+      button.action-btn { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>Triết Học Mác – Lênin</h1>
+      <p></p>
+    </header>
+
+    <div class="top-bar">
+      <div class="filters">
+        <button class="filter-btn active" data-chapter="all">Tất cả (38)</button>
+        <button class="filter-btn" data-chapter="1">Chương 1 (9)</button>
+        <button class="filter-btn" data-chapter="2">Chương 2 (19)</button>
+        <button class="filter-btn" data-chapter="3">Chương 3 (10)</button>
+      </div>
+      <div class="stats">
+        <div class="stat-badge">Điểm: <span id="score">0</span></div>
+        <div class="stat-badge">Đúng: <span id="correctCount">0</span>/<span id="totalCount">0</span></div>
+      </div>
+    </div>
+
+    <div class="game-card" id="gameCard">
+      <div class="meta-row">
+        <span class="chapter-tag" id="chapterTag">Chương 1</span>
+        <span id="questionCounter">Câu 1 / 38</span>
+      </div>
+
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+
+      <div class="prompt" id="promptText"></div>
+
+      <div class="zone-label">Kéo thả cụm từ vào đúng các ô theo thứ tự (chạm để trả về kho):</div>
+      <div class="slots-grid" id="slotsGrid"></div>
+
+      <div class="zone-label">Kho cụm từ (kéo lên ô hoặc chạm để tự điền):</div>
+      <div class="bank-zone" id="bankZone"></div>
+
+      <div class="feedback" id="feedback"></div>
+
+      <div class="actions">
+        <div class="btn-group">
+          <button class="action-btn btn-secondary" id="resetBtn">Xóa & Xáo lại</button>
+          <button class="action-btn btn-warning" id="hintBtn">💡 Gợi ý 1 ô</button>
+        </div>
+        <div class="btn-group">
+          <button class="action-btn btn-primary" id="checkBtn">Kiểm tra</button>
+          <button class="action-btn btn-success" id="nextBtn" style="display:none;">Câu tiếp theo →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="game-card complete-box" id="completeBox">
+      <h2>🎉 Hoàn thành xuất sắc!</h2>
+      <p id="finalSummary"></p>
+      <button class="action-btn btn-primary" id="restartAllBtn">Chơi lại từ đầu</button>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // ==================== CHƯƠNG 1 (9 CÂU) ====================
+      {
+        chapter: "1",
+        topic: "Chủ nghĩa duy vật",
+        parts: ["Chủ nghĩa duy vật", "là trường phái", "khẳng định", "vật chất có trước", "và quyết định", "ý thức."]
+      },
+      {
+        chapter: "1",
+        topic: "Chủ nghĩa duy tâm",
+        parts: ["Chủ nghĩa duy tâm", "là trường phái", "khẳng định", "ý thức, tinh thần", "có trước", "và quyết định", "vật chất."]
+      },
+      {
+        chapter: "1",
+        topic: "CNDV chất phác",
+        parts: ["CNDV chất phác", "thời Cổ đại", "đồng nhất vật chất", "với một hay", "một số chất", "cụ thể."]
+      },
+      {
+        chapter: "1",
+        topic: "CNDV siêu hình",
+        parts: ["CNDV siêu hình", "chịu tác động", "của cơ học cổ điển,", "nhìn thế giới", "ở trạng thái", "cô lập và tĩnh tại."]
+      },
+      {
+        chapter: "1",
+        topic: "CNDT chủ quan & khách quan",
+        parts: ["CNDT chủ quan", "coi sự vật", "là phức hợp", "của cảm giác,", "còn CNDT khách quan", "coi tinh thần", "độc lập với con người."]
+      },
+      {
+        chapter: "1",
+        topic: "Phương pháp siêu hình",
+        parts: ["Phương pháp siêu hình", "nhìn nhận đối tượng", "cô lập, tĩnh tại,", "biến đổi chỉ về", "số lượng do", "nguyên nhân bên ngoài."]
+      },
+      {
+        chapter: "1",
+        topic: "Phương pháp biện chứng",
+        parts: ["Phương pháp biện chứng", "xem xét sự vật", "trong các mối liên hệ", "phổ biến và", "luôn vận động,", "phát triển."]
+      },
+      {
+        chapter: "1",
+        topic: "Tiền đề ra đời Triết học Mác",
+        parts: ["Triết học Mác", "kế thừa trực tiếp", "triết học cổ điển Đức,", "kinh tế chính trị Anh", "và chủ nghĩa xã hội", "không tưởng Pháp."]
+      },
+      {
+        chapter: "1",
+        topic: "Ý nghĩa cuộc cách mạng Triết học Mác",
+        parts: ["Triết học Mác", "biến triết học", "từ công cụ", "giải thích thế giới", "thành vũ khí", "cải tạo thế giới."]
+      },
+
+      // ==================== CHƯƠNG 2 (19 CÂU) ====================
+      {
+        chapter: "2",
+        topic: "Nguồn gốc tự nhiên của ý thức",
+        parts: ["Bộ não người", "và sự tác động", "của thế giới khách quan", "qua thuộc tính phản ánh", "là nguồn gốc", "tự nhiên của ý thức."]
+      },
+      {
+        chapter: "2",
+        topic: "Nguồn gốc xã hội của ý thức",
+        parts: ["Nguồn gốc xã hội", "gồm lao động", "và ngôn ngữ", "là điều kiện đủ", "quyết định trực tiếp", "sự ra đời", "của ý thức."]
+      },
+      {
+        chapter: "2",
+        topic: "Vai trò của ngôn ngữ",
+        parts: ["Ngôn ngữ là", "vỏ vật chất", "của tư duy,", "giúp con người", "khái quát hóa", "và truyền đạt kinh nghiệm."]
+      },
+      {
+        chapter: "2",
+        topic: "Bản chất của ý thức",
+        parts: ["Ý thức là", "hình ảnh chủ quan", "của thế giới", "khách quan,", "mang tính tích cực", "và sáng tạo."]
+      },
+      {
+        chapter: "2",
+        topic: "Đặc trưng sáng tạo của ý thức",
+        parts: ["Sáng tạo là", "thuộc tính", "bản chất nhất", "của ý thức,", "giúp con người", "cải tạo thế giới."]
+      },
+      {
+        chapter: "2",
+        topic: "Vật chất quyết định ý thức",
+        parts: ["Vật chất quyết định", "nguồn gốc, nội dung,", "bản chất và", "sự vận động,", "phát triển của", "ý thức."]
+      },
+      {
+        chapter: "2",
+        topic: "Ý thức tác động lại vật chất",
+        parts: ["Thông qua hoạt động", "thực tiễn,", "ý thức có thể", "thúc đẩy hoặc", "kìm hãm sự phát triển", "của vật chất."]
+      },
+      {
+        chapter: "2",
+        topic: "Ý nghĩa mối quan hệ VC - YT",
+        parts: ["Phải tôn trọng", "tính khách quan,", "kết hợp phát huy", "tính năng động", "sáng tạo của", "ý thức."]
+      },
+      {
+        chapter: "2",
+        topic: "Nguyên lý mối liên hệ phổ biến",
+        parts: ["Nguyên lý về", "mối liên hệ phổ biến", "khẳng định mọi sự vật", "đều ràng buộc", "và tác động qua lại", "lẫn nhau."]
+      },
+      {
+        chapter: "2",
+        topic: "Tính chất mối liên hệ phổ biến",
+        parts: ["Mối liên hệ phổ biến", "có ba tính chất:", "tính khách quan,", "tính phổ biến", "và tính đa dạng,", "phong phú."]
+      },
+      {
+        chapter: "2",
+        topic: "Quan điểm toàn diện",
+        parts: ["Từ nguyên lý", "mối liên hệ phổ biến,", "ta rút ra", "quan điểm toàn diện,", "chống cái nhìn", "phiến diện, dàn trải."]
+      },
+      {
+        chapter: "2",
+        topic: "Nguyên lý sự phát triển",
+        parts: ["Phát triển là", "quá trình vận động", "theo khuynh hướng", "đi lên,", "từ thấp đến cao."]
+      },
+      {
+        chapter: "2",
+        topic: "Tính chất của sự phát triển",
+        parts: ["Sự phát triển", "mang tính khách quan,", "tính phổ biến,", "tính kế thừa", "và tính đa dạng,", "phong phú."]
+      },
+      {
+        chapter: "2",
+        topic: "Phạm trù Chất và Lượng",
+        parts: ["Chất là tổng hợp", "các thuộc tính cơ bản,", "còn lượng chỉ", "số lượng, quy mô,", "trình độ của", "sự vật."]
+      },
+      {
+        chapter: "2",
+        topic: "Quy luật Lượng - Chất",
+        parts: ["Lượng thay đổi dần", "trong giới hạn độ", "cho đến điểm nút", "sẽ tạo ra", "bước nhảy", "làm đổi chất."]
+      },
+      {
+        chapter: "2",
+        topic: "Chống tả khuynh & hữu khuynh",
+        parts: ["Cần chống tả khuynh", "tức nóng vội", "và hữu khuynh", "tức bảo thủ,", "trì trệ khi", "tích lũy đủ lượng."]
+      },
+      {
+        chapter: "2",
+        topic: "Ba hình thức thực tiễn",
+        parts: ["Thực tiễn gồm", "sản xuất vật chất,", "hoạt động chính trị - xã hội", "và hoạt động", "thực nghiệm", "khoa học."]
+      },
+      {
+        chapter: "2",
+        topic: "Vai trò của thực tiễn",
+        parts: ["Thực tiễn là", "cơ sở, động lực,", "mục đích của nhận thức", "và là tiêu chuẩn", "duy nhất kiểm tra", "chân lý."]
+      },
+      {
+        chapter: "2",
+        topic: "Chống bệnh giáo điều",
+        parts: ["Gắn lý luận", "với thực tiễn", "giúp ta khắc phục", "bệnh giáo điều lý luận", "và giáo điều", "kinh nghiệm."]
+      },
+
+      // ==================== CHƯƠNG 3 (10 CÂU - BỎ PHẦN 4) ====================
+      {
+        chapter: "3",
+        topic: "Cấu trúc lực lượng sản xuất",
+        parts: ["Trong lực lượng sản xuất,", "người lao động", "là nhân tố hàng đầu,", "còn công cụ lao động", "là yếu tố", "động nhất."]
+      },
+      {
+        chapter: "3",
+        topic: "Cấu trúc quan hệ sản xuất",
+        parts: ["Quan hệ sản xuất", "gồm sở hữu", "tư liệu sản xuất,", "tổ chức quản lý", "và phân phối", "sản phẩm."]
+      },
+      {
+        chapter: "3",
+        topic: "Quy luật LLSX - QHSX",
+        parts: ["Lực lượng sản xuất", "quyết định", "quan hệ sản xuất,", "và quan hệ sản xuất", "tác động trở lại", "LLSX."]
+      },
+      {
+        chapter: "3",
+        topic: "Khoa học là LLSX trực tiếp",
+        parts: ["Ngày nay tri thức", "khoa học kết tinh", "trực tiếp vào", "công cụ và người lao động,", "trở thành LLSX", "trực tiếp."]
+      },
+      {
+        chapter: "3",
+        topic: "Vận dụng LLSX - QHSX ở VN",
+        parts: ["Đảng ta xây dựng", "nền kinh tế", "thị trường định hướng XHCN", "phù hợp trình độ", "LLSX ở", "Việt Nam."]
+      },
+      {
+        chapter: "3",
+        topic: "Cấu trúc CSHT & KTTT",
+        parts: ["Cơ sở hạ tầng", "là cơ cấu kinh tế,", "còn kiến trúc thượng tầng", "là tư tưởng", "và thiết chế", "tương ứng."]
+      },
+      {
+        chapter: "3",
+        topic: "Quy luật CSHT - KTTT",
+        parts: ["Cơ sở hạ tầng", "quyết định", "kiến trúc thượng tầng,", "trong đó nhà nước", "có quyền lực", "mạnh nhất."]
+      },
+      {
+        chapter: "3",
+        topic: "Cấu trúc hình thái KT - XH",
+        parts: ["Hình thái kinh tế - xã hội", "gồm ba yếu tố:", "lực lượng sản xuất,", "quan hệ sản xuất", "và kiến trúc", "thượng tầng."]
+      },
+      {
+        chapter: "3",
+        topic: "Tiến trình lịch sử - tự nhiên",
+        parts: ["Sự phát triển", "của các hình thái", "kinh tế - xã hội", "là một quá trình", "lịch sử - tự nhiên."]
+      },
+      {
+        chapter: "3",
+        topic: "Bản chất con người",
+        parts: ["Trong tính hiện thực,", "bản chất con người", "là tổng hòa", "những quan hệ", "xã hội."]
+      }
+    ];
+
+    // Âm thanh Web Audio API
+    let audioCtx = null;
+    function playTone(freq, duration, type = "sine") {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+    const soundClick = () => playTone(520, 0.06, "triangle");
+    const soundCorrect = () => {
+      playTone(523, 0.12);
+      setTimeout(() => playTone(659, 0.12), 100);
+      setTimeout(() => playTone(784, 0.22), 200);
+    };
+    const soundWrong = () => {
+      playTone(220, 0.18, "sawtooth");
+      setTimeout(() => playTone(180, 0.24, "sawtooth"), 150);
+    };
+
+    let currentChapter = "all";
+    let pool = [];
+    let currentIndex = 0;
+    let slots = [];
+    let bank = [];
+    let score = 0;
+    let correctCount = 0;
+    let solved = false;
+    let showValidation = false;
+    let draggedSource = null;
+
+    const scoreEl = document.getElementById("score");
+    const correctCountEl = document.getElementById("correctCount");
+    const totalCountEl = document.getElementById("totalCount");
+    const chapterTagEl = document.getElementById("chapterTag");
+    const questionCounterEl = document.getElementById("questionCounter");
+    const progressBarEl = document.getElementById("progressBar");
+    const promptTextEl = document.getElementById("promptText");
+    const slotsGridEl = document.getElementById("slotsGrid");
+    const bankZoneEl = document.getElementById("bankZone");
+    const feedbackEl = document.getElementById("feedback");
+    const checkBtn = document.getElementById("checkBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const hintBtn = document.getElementById("hintBtn");
+    const resetBtn = document.getElementById("resetBtn");
+    const gameCardEl = document.getElementById("gameCard");
+    const completeBoxEl = document.getElementById("completeBox");
+    const finalSummaryEl = document.getElementById("finalSummary");
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startChapter(chapter) {
+      currentChapter = chapter;
+      pool = chapter === "all" ? [...QUESTIONS] : QUESTIONS.filter(q => q.chapter === chapter);
+      pool = shuffle(pool);
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+      updateStats();
+      gameCardEl.style.display = "flex";
+      completeBoxEl.classList.remove("show");
+      loadQuestion();
+    }
+
+    function updateStats() {
+      scoreEl.textContent = score;
+      correctCountEl.textContent = correctCount;
+      totalCountEl.textContent = pool.length;
+    }
+
+    function loadQuestion() {
+      solved = false;
+      showValidation = false;
+      const q = pool[currentIndex];
+      chapterTagEl.textContent = `Chương ${q.chapter} • ${q.topic}`;
+      questionCounterEl.textContent = `Câu ${currentIndex + 1} / ${pool.length}`;
+      progressBarEl.style.width = `${(currentIndex / pool.length) * 100}%`;
+      promptTextEl.textContent = `Kéo thả các cụm từ vào ${q.parts.length} ô để hoàn thiện nội dung về "${q.topic}":`;
+
+      slots = new Array(q.parts.length).fill(null);
+      bank = shuffle(q.parts.map((text, idx) => ({ id: `${idx}-${Math.random()}`, text })));
+
+      feedbackEl.className = "feedback";
+      feedbackEl.textContent = "";
+      checkBtn.style.display = "inline-block";
+      nextBtn.style.display = "none";
+
+      renderAll();
+    }
+
+    function createChip(item, from, index) {
+      const el = document.createElement("div");
+      el.className = "chip";
+      el.textContent = item.text;
+      el.draggable = !solved;
+
+      el.addEventListener("dragstart", (e) => {
+        if (solved) { e.preventDefault(); return; }
+        draggedSource = { from, index };
+        el.classList.add("dragging");
+        e.dataTransfer.effectAllowed = "move";
+        e.dataTransfer.setData("text/plain", item.id);
+      });
+
+      el.addEventListener("dragend", () => {
+        el.classList.remove("dragging");
+        draggedSource = null;
+        document.querySelectorAll(".drag-over").forEach(n => n.classList.remove("drag-over"));
+      });
+
+      el.addEventListener("click", () => {
+        if (solved) return;
+        soundClick();
+        showValidation = false;
+        feedbackEl.className = "feedback";
+        if (from === "bank") {
+          const emptyIdx = slots.indexOf(null);
+          if (emptyIdx !== -1) {
+            slots[emptyIdx] = bank.splice(index, 1)[0];
+          }
+        } else {
+          bank.push(slots[index]);
+          slots[index] = null;
+        }
+        renderAll();
+      });
+
+      return el;
+    }
+
+    function renderAll() {
+      const q = pool[currentIndex];
+      slotsGridEl.innerHTML = "";
+      bankZoneEl.innerHTML = "";
+
+      slots.forEach((item, sIdx) => {
+        const slotEl = document.createElement("div");
+        slotEl.className = "slot";
+        if (item) slotEl.classList.add("filled");
+
+        if (showValidation && item) {
+          slotEl.classList.add(item.text === q.parts[sIdx] ? "correct" : "wrong");
+        }
+
+        const num = document.createElement("span");
+        num.className = "slot-num";
+        num.textContent = sIdx + 1;
+        slotEl.appendChild(num);
+
+        if (item) {
+          slotEl.appendChild(createChip(item, "slot", sIdx));
+        } else {
+          const ph = document.createElement("span");
+          ph.className = "slot-placeholder";
+          ph.textContent = "Thả vào đây";
+          slotEl.appendChild(ph);
+        }
+
+        slotEl.addEventListener("dragover", (e) => {
+          if (solved) return;
+          e.preventDefault();
+          slotEl.classList.add("drag-over");
+        });
+
+        slotEl.addEventListener("dragleave", () => {
+          slotEl.classList.remove("drag-over");
+        });
+
+        slotEl.addEventListener("drop", (e) => {
+          e.preventDefault();
+          slotEl.classList.remove("drag-over");
+          if (solved || !draggedSource) return;
+
+          soundClick();
+          showValidation = false;
+          feedbackEl.className = "feedback";
+
+          const { from, index } = draggedSource;
+          if (from === "bank") {
+            const incoming = bank.splice(index, 1)[0];
+            if (slots[sIdx]) bank.push(slots[sIdx]);
+            slots[sIdx] = incoming;
+          } else if (from === "slot" && index !== sIdx) {
+            const temp = slots[sIdx];
+            slots[sIdx] = slots[index];
+            slots[index] = temp;
+          }
+
+          draggedSource = null;
+          renderAll();
+        });
+
+        slotsGridEl.appendChild(slotEl);
+      });
+
+      bank.forEach((item, bIdx) => {
+        bankZoneEl.appendChild(createChip(item, "bank", bIdx));
+      });
+    }
+
+    bankZoneEl.addEventListener("dragover", (e) => {
+      if (solved) return;
+      e.preventDefault();
+      bankZoneEl.classList.add("drag-over");
+    });
+
+    bankZoneEl.addEventListener("dragleave", () => {
+      bankZoneEl.classList.remove("drag-over");
+    });
+
+    bankZoneEl.addEventListener("drop", (e) => {
+      e.preventDefault();
+      bankZoneEl.classList.remove("drag-over");
+      if (solved || !draggedSource || draggedSource.from !== "slot") return;
+
+      soundClick();
+      showValidation = false;
+      feedbackEl.className = "feedback";
+      bank.push(slots[draggedSource.index]);
+      slots[draggedSource.index] = null;
+      draggedSource = null;
+      renderAll();
+    });
+
+    checkBtn.onclick = () => {
+      const q = pool[currentIndex];
+      if (slots.includes(null)) {
+        feedbackEl.className = "feedback show hint";
+        feedbackEl.textContent = "Bạn hãy kéo thả đầy đủ vào tất cả các ô trước khi kiểm tra nhé!";
+        return;
+      }
+
+      showValidation = true;
+      const allCorrect = slots.every((item, idx) => item.text === q.parts[idx]);
+      renderAll();
+
+      if (allCorrect) {
+        soundCorrect();
+        solved = true;
+        score += 10;
+        correctCount += 1;
+        updateStats();
+        feedbackEl.className = "feedback show success";
+        feedbackEl.innerHTML = `✅ <b>Chính xác!</b> ${q.parts.join(" ")}`;
+        checkBtn.style.display = "none";
+        nextBtn.style.display = "inline-block";
+        nextBtn.textContent = currentIndex === pool.length - 1 ? "Xem kết quả 🎉" : "Câu tiếp theo →";
+      } else {
+        soundWrong();
+        const wrongCount = slots.filter((item, idx) => item.text !== q.parts[idx]).length;
+        feedbackEl.className = "feedback show error";
+        feedbackEl.innerHTML = `❌ <b>Còn ${wrongCount} ô chưa đúng vị trí</b> (màu đỏ). Bạn hãy kéo đổi chỗ lại nhé!`;
+      }
+    };
+
+    hintBtn.onclick = () => {
+      if (solved) return;
+      const q = pool[currentIndex];
+      const targetIdx = slots.findIndex((item, idx) => !item || item.text !== q.parts[idx]);
+      if (targetIdx === -1) return;
+
+      const neededText = q.parts[targetIdx];
+      showValidation = false;
+
+      const bankIdx = bank.findIndex(item => item.text === neededText);
+      if (bankIdx !== -1) {
+        const piece = bank.splice(bankIdx, 1)[0];
+        if (slots[targetIdx]) bank.push(slots[targetIdx]);
+        slots[targetIdx] = piece;
+      } else {
+        const otherSlotIdx = slots.findIndex((item, idx) => idx !== targetIdx && item && item.text === neededText);
+        if (otherSlotIdx !== -1) {
+          const temp = slots[targetIdx];
+          slots[targetIdx] = slots[otherSlotIdx];
+          slots[otherSlotIdx] = temp;
+        }
+      }
+
+      soundClick();
+      feedbackEl.className = "feedback show hint";
+      feedbackEl.innerHTML = `💡 Đã tự động đặt đúng <b>ô số ${targetIdx + 1}</b>: "<i>${neededText}</i>"`;
+      renderAll();
+    };
+
+    resetBtn.onclick = () => {
+      if (solved) return;
+      soundClick();
+      loadQuestion();
+    };
+
+    nextBtn.onclick = () => {
+      soundClick();
+      if (currentIndex < pool.length - 1) {
+        currentIndex++;
+        loadQuestion();
+      } else {
+        progressBarEl.style.width = "100%";
+        gameCardEl.style.display = "none";
+        completeBoxEl.classList.add("show");
+        finalSummaryEl.textContent = `Bạn đã hoàn thành ${pool.length} câu với ${score} điểm (${correctCount}/${pool.length} câu đúng).`;
+      }
+    };
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.onclick = () => {
+        soundClick();
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        startChapter(btn.dataset.chapter);
+      };
+    });
+
+    document.getElementById("restartAllBtn").onclick = () => {
+      soundClick();
+      startChapter(currentChapter);
+    };
+
+    startChapter("all");
+  </script>
+</body>
+</html>
+    
